@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!--
-  肖升哲 · 个人简历（HTML 输出版）
-  版式来源：sb2nov/resume（MIT License，作者 Sourabh Bajaj）
-  https://github.com/sb2nov/resume
-  本文件按该模板的 LaTeX 版式结构以 HTML/CSS 复刻：页首两栏表头、
-  章节小型大写标题＋规则线、两行式条目、日期右对齐、◦ 二级条目符号。
-  字体：AnthropicSerif（英文/数字）＋ Source Han Serif SC（中文）。
+  肖升哲 · 个人简历（HTML 唯一主本）
+  仓库：2718056795-tech/resume-template（fork 自 sb2nov/resume，MIT License，作者 Sourabh Bajaj）
+  版式与字体观感与空间「个人简历完整版」现行版一致：纯白单栏约 820px 居中、
+  姓名大字页首、章节粗体标题＋整幅规则线（线下留净空）、条目首行粗体名称＋日期右对齐、
+  职责要点用圆点条目；字体 AnthropicSerif（英文/数字）＋ Source Han Serif SC（中文）。
+  内容与空间「个人简历完整版」逐字一致，同步更新。
 -->
 <html lang="zh-CN">
 <head>
@@ -20,272 +20,247 @@
     background: #ffffff;
     color: #000000;
     font-family: "AnthropicSerif", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
-    font-size: 11pt;
-    line-height: 1.24;
+    font-size: 16px;
+    line-height: 1.75;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .sheet {
-    width: 210mm;
+  .page {
+    max-width: 820px;
     margin: 0 auto;
-    padding: 11mm 12.7mm 12mm 12.7mm;
+    padding: 40px 28px 32px;
   }
   a { color: inherit; text-decoration: none; }
 
-  /* ---------- 页首（对照原版 tabular* 两栏表头） ---------- */
-  table.head { width: 100%; border-collapse: collapse; }
-  table.head td { vertical-align: top; padding: 0; line-height: 1.35; }
-  table.head .name { font-size: 14.4pt; font-weight: 700; line-height: 1.25; }
-  table.head .r { text-align: right; white-space: nowrap; padding-left: 12pt; }
+  /* ---------- 页首 ---------- */
+  header .name { font-size: 40px; font-weight: 700; line-height: 1.2; }
+  header .line { margin-top: 6px; }
 
-  /* ---------- 章节标题（\large\scshape ＋ \titlerule） ---------- */
+  /* ---------- 章节标题（粗体＋整幅规则线，线下留净空） ---------- */
   h2.sec {
-    font-size: 12pt;
-    font-weight: 500;
-    margin: 9pt 0 0 0;
-    padding: 0 0 2pt 0;
-    border-bottom: 0.7pt solid #000;
-    line-height: 1.3;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 26px 0 0 0;
+    padding: 0 0 6px 0;
+    border-bottom: 1px solid #000;
   }
-  h2.sec .en {
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.09em;
-    margin-right: 0.7em;
-  }
-  .secbody { margin-top: 6pt; }  /* 规则线与下文的净空隙 */
+  .secbody { margin-top: 12px; }
 
-  /* ---------- 两行式条目（\resumeSubheading） ---------- */
-  .entry { position: relative; padding-left: 13pt; margin-top: 4pt; }
+  /* ---------- 条目（首行粗体名称＋日期右对齐） ---------- */
+  .entry { margin-top: 14px; }
   .entry:first-child { margin-top: 0; }
-  .entry::before {
-    content: "•";
-    position: absolute;
-    left: 1pt;
-    top: 0;
-    font-size: 10pt;
-  }
   .row { display: flex; justify-content: space-between; align-items: baseline; }
   .row .l { font-weight: 700; }
-  .row .r { white-space: nowrap; padding-left: 10pt; }
-  .row2 {
-    display: flex; justify-content: space-between; align-items: baseline;
-    font-style: italic; font-size: 10pt;
-  }
+  .row .r { white-space: nowrap; padding-left: 12px; }
+  .label { font-weight: 700; margin-top: 2px; }
 
-  /* ---------- ◦ 条目列表（\resumeItemList，\labelitemii = ◦） ---------- */
-  ul.items { list-style: none; margin: 2pt 0 0 0; padding-left: 12pt; }
-  ul.items > li {
-    position: relative;
-    font-size: 10pt;
-    margin-top: 0.5pt;
-  }
-  ul.items > li::before {
-    content: "◦";
+  /* ---------- 圆点条目 ---------- */
+  ul.dots { list-style: none; margin: 4px 0 0 0; padding-left: 18px; }
+  ul.dots > li { position: relative; margin-top: 2px; }
+  ul.dots > li::before {
+    content: "•";
     position: absolute;
-    left: -11pt;
+    left: -16px;
     top: 0;
   }
-  ul.items > li .prow { display: flex; justify-content: space-between; align-items: baseline; }
-  ul.items > li .prow .d { white-space: nowrap; padding-left: 10pt; }
+  ul.dots > li .prow { display: flex; justify-content: space-between; align-items: baseline; }
+  ul.dots > li .prow .d { white-space: nowrap; padding-left: 12px; }
 
-  .lead { font-weight: 700; margin-top: 6pt; }
+  .lead { font-weight: 700; margin-top: 10px; }
   .lead:first-child { margin-top: 0; }
 
-  /* ---------- 页脚版本注记 ---------- */
-  .foot { margin-top: 10pt; font-size: 8.5pt; color: #666; text-align: right; }
+  /* ---------- 页脚版本小字 ---------- */
+  .foot { margin-top: 28px; font-size: 12px; color: #666; }
 
   /* ---------- 打印（A4，目标 2 页） ---------- */
-  @page { size: A4; margin: 8mm 12.7mm 6mm 12.7mm; }
+  @page { size: A4; margin: 11mm 14mm; }
   @media print {
     .foot { display: none; }
-    .sheet { width: auto; margin: 0; padding: 0; }
-    h2.sec { break-after: avoid; }
-    .entry { break-inside: avoid; }
-    .lead { break-after: avoid; }
+    body { font-size: 9.5pt; line-height: 1.4; }
+    .page { max-width: none; margin: 0; padding: 0; }
+    header .name { font-size: 24pt; }
+    header .line { margin-top: 2pt; }
+    h2.sec { font-size: 12pt; margin-top: 10pt; padding-bottom: 3pt; break-after: avoid; }
+    .secbody { margin-top: 6pt; }
+    .entry { margin-top: 7pt; break-inside: avoid; }
+    ul.dots { margin-top: 2pt; }
+    ul.dots > li { margin-top: 1pt; }
+    .lead { margin-top: 5pt; break-after: avoid; }
   }
 </style>
 </head>
 <body>
-<div class="sheet">
+<div class="page">
 
   <!-- 页首 -->
-  <table class="head">
-    <tr><td class="name">肖升哲</td><td class="r">Email: <a href="mailto:xszbelief@163.com">xszbelief@163.com</a></td></tr>
-    <tr><td>求职意向：光学设计工程师</td><td class="r">Mobile: 18727537033（同微信）</td></tr>
-    <tr><td>年龄：27 岁&nbsp;&nbsp;&nbsp;&nbsp;学历：硕士研究生</td><td class="r"></td></tr>
-  </table>
+  <header>
+    <div class="name">肖升哲</div>
+    <div class="line">手机：18727537033（同微信） · 邮箱：<a href="mailto:xszbelief@163.com">xszbelief@163.com</a></div>
+    <div class="line">年龄：27 岁 · 学历：硕士研究生 · 求职意向：光学设计工程师</div>
+  </header>
 
   <!-- 教育经历 -->
-  <h2 class="sec"><span class="en">Education</span>教育经历</h2>
+  <h2 class="sec">教育经历</h2>
   <div class="secbody">
     <div class="entry">
-      <div class="row"><span class="l">长春理工大学</span><span class="r">2019.09 – 2022.06</span></div>
-      <div class="row2"><span>硕士 — 光学工程（先进光学设计及新型成像技术）</span><span></span></div>
+      <div class="row"><span class="l">长春理工大学</span><span class="r">2019.09-2022.06</span></div>
+      <div>硕士—光学工程（先进光学设计及新型成像技术）</div>
     </div>
     <div class="entry">
-      <div class="row"><span class="l">长春理工大学</span><span class="r">2015.09 – 2019.06</span></div>
-      <div class="row2"><span>本科 — 测控技术与仪器</span><span></span></div>
+      <div class="row"><span class="l">长春理工大学</span><span class="r">2015.09-2019.06</span></div>
+      <div>本科—测控技术与仪器</div>
     </div>
   </div>
 
   <!-- 工作经历 -->
-  <h2 class="sec"><span class="en">Experience</span>工作经历</h2>
+  <h2 class="sec">工作经历</h2>
   <div class="secbody">
     <div class="entry">
-      <div class="row"><span class="l">极米科技股份有限公司</span><span class="r">2022.06 – 2023.08</span></div>
-      <div class="row2"><span>主要职责</span><span></span></div>
-      <ul class="items">
-        <li>独立完成4款基于各尺寸DMD芯片的投影镜头光学设计，精通像差平衡与公差控制</li>
+      <div class="row"><span class="l">极米科技股份有限公司</span><span class="r">2022.06-2023.08</span></div>
+      <div class="label">主要职责：</div>
+      <ul class="dots">
+        <li>独立完成 4 款基于各尺寸 DMD 芯片的投影镜头光学设计，精通像差平衡与公差控制</li>
         <li>编写镜头设计软件宏语言，输出技术评估文档</li>
-        <li>负责镜头光学件规格指定、备料与检验，与供应商交涉，保证各元件参数满足公差规格</li>
-        <li>负责试产到量产环节的光学异常，通过系统测试与根因分析，闭环解决像质、杂散光等问题</li>
-        <li>指导镜头各阶段光学测试工作，验证镜头的稳定性与可靠性</li>
+        <li>制定镜头光学件规格并负责备料与检验，与供应商交涉，确保各元件参数满足公差规格</li>
+        <li>负责试产至量产阶段光学异常的排查与闭环，通过系统测试与根因分析解决像质、杂散光等问题</li>
+        <li>指导镜头各阶段光学测试，验证其稳定性与可靠性</li>
       </ul>
     </div>
     <div class="entry">
-      <div class="row"><span class="l">梅卡曼德机器人有限公司</span><span class="r">2023.08 – 至今</span></div>
-      <div class="row2"><span>主要职责</span><span></span></div>
-      <ul class="items">
-        <li>担任投影光机负责人，负责9+款投影镜头、成像镜头、沙姆镜头及光机照明的光学设计与开发，完成从初始架构到量产导入的全流程开发，推动多款核心产品上市与精度提升</li>
+      <div class="row"><span class="l">梅卡曼德机器人有限公司</span><span class="r">2023.08-至今</span></div>
+      <div class="label">主要职责：</div>
+      <ul class="dots">
+        <li>担任投影光机负责人，负责 9+ 款投影镜头、成像镜头、沙姆镜头及光机照明的光学设计与开发，覆盖从初始架构到量产导入的全流程，推动多款核心产品上市与精度提升</li>
         <li>负责全部镜头项目的设计评审与技术把关，把控设计质量、可加工性与量产可行性</li>
-        <li>负责光学设计与评估流程体系的组建与优化，编写光学优化与分析宏工具，完善光学指标输出与验证流程，形成标准化设计评估流程</li>
-        <li>主导建立光学开发IPD流程，推动光学开发环节与整机产品开发流程衔接落地</li>
-        <li>负责镜头全部光学元件出图与供应商技术对接，确保定制元件的规格与交付质量符合设计预期</li>
-        <li>负责镜头的性能验证与问题闭环，系统解决出现的各类光学偏差与缺陷</li>
-        <li>攻克整机中的复杂光学难题，如杂光分析、消除等，保障多个产品的稳定交付</li>
-        <li>负责新人培训，开展CODE V、LightTools等光学设计软件的用法培训</li>
+        <li>组建并优化光学设计与评估流程体系，编写光学优化与分析宏工具，完善指标输出与验证流程，形成标准化设计评估流程</li>
+        <li>主导建立光学开发 IPD 流程，推动光学开发与整机产品开发流程衔接落地</li>
+        <li>负责镜头全部光学元件出图及供应商技术对接，确保定制元件规格与交付质量符合设计预期</li>
+        <li>负责镜头性能验证与问题闭环，系统解决各类光学偏差与缺陷</li>
+        <li>攻克整机复杂光学难题（如杂光分析与消除），保障多个产品稳定交付</li>
+        <li>负责新人培训，开展 CODE V、LightTools 等光学设计软件用法培训</li>
       </ul>
     </div>
   </div>
 
   <!-- 项目经历 -->
-  <h2 class="sec"><span class="en">Projects</span>项目经历</h2>
+  <h2 class="sec">项目经历</h2>
   <div class="secbody">
     <div class="entry">
       <div class="row"><span class="l">0.47 英寸变焦投影镜头</span><span class="r">2022.08</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责镜头与光机匹配性测试工作指导，包括热失焦测试、温度测试等</li>
+      <ul class="dots">
+        <li>指导镜头与光机匹配性测试，包括热失焦、温度测试等</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">0.23 英寸移轴定焦投影镜头</span><span class="r">2022.10</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责光学系统量产优化，利用Zemax进行宏语言编写、利用LightTools建模进行光学系统评估与评审</li>
-        <li>负责对评估不符合项给予反馈，同时根据评估项与供应商进行规格检讨</li>
+      <ul class="dots">
+        <li>负责光学系统量产优化，利用 Zemax 宏语言与 LightTools 建模进行系统评估与评审</li>
+        <li>负责评估不符合项的反馈，并根据评估项与供应商检讨规格</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">0.33 英寸移轴定焦投影镜头</span><span class="r">2022.11</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责对CODE V优化脚本进行编写，同时兼顾系统性能、可加工性、感度、良率等方面</li>
+      <ul class="dots">
+        <li>编写 CODE V 优化脚本，兼顾系统性能、可加工性、感度与良率</li>
         <li>负责光学系统量产优化，直至满足项目需求</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">0.47 英寸定焦投影镜头</span><span class="r">2023.04</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责与光学件供应商交涉，进行面型PV规格制定及修模、各类公差规格制定等事宜</li>
-        <li>主导镜头试产与镜头组装，进行画面解析度、畸变、鬼影、杂散光等各种规格判定并给予相关对策</li>
-        <li>为镜头与整机的相关性能测试提供指导并给予对策</li>
-        <li>负责光学件降本，包括镜头设变优化设计降本与光学件规格放宽降本等</li>
+      <ul class="dots">
+        <li>与光学件供应商交涉，制定面型 PV 规格、修模方案及各类公差规格</li>
+        <li>主导镜头试产与组装，完成解析度、畸变、鬼影、杂散光等规格判定并制定对策</li>
+        <li>为镜头与整机性能测试提供指导与对策</li>
+        <li>负责光学件降本，路径包括设变优化设计与规格放宽</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">消摩尔纹结构光投影镜头</span><span class="r">2023.08</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责消摩尔纹投影镜头量产设计，通过特定设计消除DMD间隙导致的结构光相机中的摩尔纹</li>
+      <ul class="dots">
+        <li>负责消摩尔纹投影镜头量产设计，以特定光学设计消除 DMD 间隙在结构光相机中引起的摩尔纹</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">高倍率线激光沙姆镜头</span><span class="r">2023.11</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责沙姆镜头量产设计，利用CODE V进行宏语言编写优化与评估，将各项指标量化，形成设计流程规范体系</li>
+      <ul class="dots">
+        <li>负责沙姆镜头量产设计，利用 CODE V 宏语言优化与评估，将各项指标量化，形成设计流程规范体系</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">5.5mm 成像抗振镜头/模组</span><span class="r">2024.02</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责成像镜头/模组量产设计，实现镜头/模组小型化，并将各光学指标平衡到最佳状态</li>
-        <li>负责光学元件出图与供应商交涉，保证镜头良率与质量</li>
-        <li>负责镜头各项指标的光学验收与整机验收，最终实现整机精度与可靠性的显著提升，提高产品竞争力</li>
+      <ul class="dots">
+        <li>负责成像镜头/模组量产设计，实现小型化并将各光学指标平衡至最佳状态</li>
+        <li>负责光学元件出图与供应商交涉，保障镜头良率与质量</li>
+        <li>负责镜头各项指标的光学验收与整机验收，显著提升整机精度与可靠性，提高产品竞争力</li>
       </ul>
     </div>
     <div class="entry">
-      <div class="row"><span class="l">0.3 英寸结构光沙姆投影镜头-4 种型号</span><span class="r">2024.05 – 2025.03</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责4+款同系列不同整机型号的沙姆投影镜头量产设计，实现多个高竞争力型号产品上市</li>
-        <li>负责4+款所有光学元件出图，与供应商协同保障全系列产品的高良率与一致性</li>
-        <li>负责4+款光机与整机系统的全链路光学性能验收，建立标准流程，高效解决系列化开发中复杂的光学问题</li>
+      <div class="row"><span class="l">0.3 英寸结构光沙姆投影镜头-4 种型号</span><span class="r">2024.05-2025.03</span></div>
+      <ul class="dots">
+        <li>负责 4+ 款同系列、不同整机型号的沙姆投影镜头量产设计，推动多个高竞争力型号上市</li>
+        <li>负责 4+ 款全部光学元件出图，与供应商协同保障全系列产品的高良率与一致性</li>
+        <li>负责 4+ 款光机与整机系统的全链路光学性能验收并建立标准流程，高效解决系列化开发中的复杂光学问题</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">高分辨率结构光投影镜头</span><span class="r">2025.06</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
+      <ul class="dots">
         <li>负责投影镜头量产设计，确保核心成像指标达到行业领先水平并实现产品上市</li>
-        <li>负责所有光学元件出图与供应商技术对接，确保加工与镀膜规格得以实现，保证镜头成品良率</li>
-        <li>负责光学与整机验证，并通过加入特定光学元件，解决了因分辨率提升带来的摩尔纹等问题，保障整机精度</li>
+        <li>负责全部光学元件出图与供应商技术对接，确保加工与镀膜规格落地，保障镜头成品良率</li>
+        <li>负责光学与整机验证，通过加入特定光学元件解决分辨率提升带来的摩尔纹等问题，保障整机精度</li>
       </ul>
     </div>
     <div class="entry">
       <div class="row"><span class="l">低倍率线激光沙姆镜头</span><span class="r">2025.10</span></div>
-      <div class="row2"><span>项目职责</span><span></span></div>
-      <ul class="items">
-        <li>负责沙姆镜头设计，在紧急项目周期内，创新性地采用“一镜多用”的兼容性光学设计，同步满足多个终端型号的需求，同时达成项目节点与降本目标</li>
-        <li>负责光学元件出图并推动供应商同步备料，在紧迫时间内保证镜头的良率与交付质量</li>
-        <li>高效执行跨型号的快速验收与问题排查，集中解决由兼容性设计带来的光路装调等挑战，确保各型号产品均能快速稳定量产</li>
+      <ul class="dots">
+        <li>负责沙姆镜头设计，在紧急项目周期内创新性地采用“一镜多用”的兼容性光学设计，同步满足多个终端型号需求，达成项目节点与降本目标</li>
+        <li>负责光学元件出图并推动供应商同步备料，在紧迫周期内保障镜头良率与交付质量</li>
+        <li>高效执行跨型号快速验收与问题排查，集中解决兼容性设计带来的光路装调等挑战，确保各型号快速稳定量产</li>
       </ul>
     </div>
   </div>
 
   <!-- 个人优势 -->
-  <h2 class="sec"><span class="en">Strengths</span>个人优势</h2>
+  <h2 class="sec">个人优势</h2>
   <div class="secbody">
-    <ul class="items" style="padding-left:25pt;">
-      <li>有13+个镜头项目的量产优化与评估经验，涵盖投影镜头、成像镜头、沙姆镜头及光机照明，从预研到量产进行设计评估，同时有着丰富的元件出图、结构评估、实际组装、光学问题解决经验</li>
-      <li>担任投影光机负责人，负责全部镜头设计评审把关；组建光学设计与评估流程体系，主导建立光学开发IPD流程，推动光学开发标准化、规范化</li>
-      <li>有丰富的Zemax宏语言编写、CODE V优化脚本编写、LightTools建模仿真、CAD出图经验，从多方面评估并完善光学系统的性能，提高镜头的可加工性与良率；负责新人CODE V、LightTools软件用法培训</li>
-      <li>有较强的沟通协作能力、系统思维能力，擅长与多部门进行沟通，包括但不限于规格制定、设计检讨、流程建立</li>
+    <ul class="dots">
+      <li>具备 13+ 个镜头项目的量产优化与评估经验，涵盖投影镜头、成像镜头、沙姆镜头及光机照明，贯穿预研到量产的设计评估全程，兼具丰富的元件出图、结构评估、实际组装与光学问题解决经验</li>
+      <li>担任投影光机负责人，负责全部镜头设计评审把关；组建光学设计与评估流程体系，主导建立光学开发 IPD 流程，推动光学开发标准化、规范化</li>
+      <li>有丰富的 Zemax 宏语言、CODE V 优化脚本编写与 LightTools 建模仿真、CAD 出图经验，多维度评估并完善光学系统性能，提高镜头的可加工性与良率；负责新人 CODE V、LightTools 用法培训</li>
+      <li>有较强的沟通协作能力与系统思维能力，擅长跨部门沟通，内容涵盖规格制定、设计检讨、流程建立等</li>
     </ul>
   </div>
 
   <!-- 发表学术期刊及专利经历 -->
-  <h2 class="sec"><span class="en">Patents &amp; Publications</span>发表学术期刊及专利经历</h2>
+  <h2 class="sec">发表学术期刊及专利经历</h2>
   <div class="secbody">
-    <div class="lead">发明专利（共10项，其中已授权7项、实质审查3项）：</div>
-    <ul class="items" style="padding-left:25pt;">
-      <li><div class="prow"><span>《光学镜头及电子设备》-CN120178461B（已授权）</span><span class="d">2025.03</span></div></li>
-      <li><div class="prow"><span>《投影镜头、投影系统及电子设备》-CN224720303U（已授权）</span><span class="d"></span></div></li>
-      <li><div class="prow"><span>《传感器模组、沙姆光学系统及电子设备》-CN117516599B（已授权）</span><span class="d">2023.11</span></div></li>
-      <li><div class="prow"><span>《一种投影镜头》-CN119200178B（已授权）</span><span class="d"></span></div></li>
-      <li><div class="prow"><span>《沙姆镜头及电子设备》-CN121679859A（实质审查）</span><span class="d"></span></div></li>
-      <li><div class="prow"><span>《光学镜头、光学引擎、成像模组及3D相机》-CN119224970B（已授权）</span><span class="d">2024.09</span></div></li>
-      <li><div class="prow"><span>《投影镜头、投影系统及电子设备》-CN120949425A（实质审查）</span><span class="d">2025.08</span></div></li>
-      <li><div class="prow"><span>《投影镜头、投影系统及电子设备》-CN120908964A（实质审查）</span><span class="d">2025.07</span></div></li>
-      <li><div class="prow"><span>《紧凑型全景环带光学系统》-CN115469436B（已授权）</span><span class="d">2021.06</span></div></li>
-      <li><div class="prow"><span>《一种投影光学系统、投影仪》-CN219642072U（已授权）</span><span class="d"></span></div></li>
+    <div class="lead">发明专利（共 10 项，其中已授权 7 项、实质审查 3 项）：</div>
+    <ul class="dots">
+      <li><div class="prow"><span>《光学镜头及电子设备》— CN120178461B（已授权）</span><span class="d">2025.03</span></div></li>
+      <li><div class="prow"><span>《投影镜头、投影系统及电子设备》— CN224720303U（已授权）</span><span class="d"></span></div></li>
+      <li><div class="prow"><span>《传感器模组、沙姆光学系统及电子设备》— CN117516599B（已授权）</span><span class="d">2023.11</span></div></li>
+      <li><div class="prow"><span>《一种投影镜头》— CN119200178B（已授权）</span><span class="d"></span></div></li>
+      <li><div class="prow"><span>《沙姆镜头及电子设备》— CN121679859A（实质审查）</span><span class="d"></span></div></li>
+      <li><div class="prow"><span>《光学镜头、光学引擎、成像模组及3D相机》— CN119224970B（已授权）</span><span class="d">2024.09</span></div></li>
+      <li><div class="prow"><span>《投影镜头、投影系统及电子设备》— CN120949425A（实质审查）</span><span class="d">2025.08</span></div></li>
+      <li><div class="prow"><span>《投影镜头、投影系统及电子设备》— CN120908964A（实质审查）</span><span class="d">2025.07</span></div></li>
+      <li><div class="prow"><span>《紧凑型全景环带光学系统》— CN115469436B（已授权）</span><span class="d">2021.06</span></div></li>
+      <li><div class="prow"><span>《一种投影光学系统、投影仪》— CN219642072U（已授权）</span><span class="d"></span></div></li>
     </ul>
     <div class="lead">学术期刊&amp;硕士论文：</div>
-    <ul class="items" style="padding-left:25pt;">
+    <ul class="dots">
       <li><div class="prow"><span>《偏振成像在光学曲率半径测量中的应用》</span><span class="d">2020.06</span></div></li>
-      <li><div class="prow"><span>《基于Q-type非球面的全景环带光学系统设计》（硕士学位论文）</span><span class="d">2022.06</span></div></li>
+      <li><div class="prow"><span>《基于 Q-type 非球面的全景环带光学系统设计》（硕士学位论文）</span><span class="d">2022.06</span></div></li>
     </ul>
   </div>
 
   <!-- 专业软件技能及其他 -->
-  <h2 class="sec"><span class="en">Skills</span>专业软件技能及其他</h2>
+  <h2 class="sec">专业软件技能及其他</h2>
   <div class="secbody">
-    <ul class="items" style="padding-left:25pt;">
-      <li>专业软件技能：Zemax、CODE V、TracePro、LightTools、Origin、Visio、SolidWorks</li>
-      <li>语言：英语（CET-6）</li>
+    <ul class="dots">
+      <li><strong>专业软件技能：</strong>Zemax、CODE V、TracePro、LightTools、Origin、Visio、SolidWorks</li>
+      <li><strong>语言：</strong>英语（CET-6）</li>
     </ul>
   </div>
 
